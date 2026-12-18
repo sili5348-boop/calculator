@@ -137,5 +137,23 @@
     try { localStorage.setItem("calc-theme", b.dataset.theme); } catch (e) {}
   });
 
+  // 어두운 모드 (저장된 값이 없으면 기기 설정을 따라감)
+  var modeBtn = document.getElementById("mode-toggle");
+  function applyMode(mode) {
+    document.documentElement.dataset.mode = mode;
+    modeBtn.textContent = mode === "dark" ? "☀️" : "🌙";
+  }
+  var mode = null;
+  try { mode = localStorage.getItem("calc-mode"); } catch (e) {}
+  if (!mode) {
+    mode = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+  applyMode(mode);
+  modeBtn.addEventListener("click", function () {
+    mode = document.documentElement.dataset.mode === "dark" ? "light" : "dark";
+    applyMode(mode);
+    try { localStorage.setItem("calc-mode", mode); } catch (e) {}
+  });
+
   show();
 })();

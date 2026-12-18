@@ -71,6 +71,25 @@
   --fn-text: #7c2d12;
 }
 
+/* 어두운 모드: 포인트 색(--accent)은 그대로 두고 나머지를 어둡게 */
+[data-mode="dark"] {
+  --accent-dark: color-mix(in srgb, var(--accent) 80%, #000);
+  --accent-light: color-mix(in srgb, var(--accent) 28%, #1b1f2a);
+  --accent-light-hover: color-mix(in srgb, var(--accent) 38%, #1b1f2a);
+  --page-bg: #0f1218;
+  --card-bg: #1a1e29;
+  --display-bg: #11141c;
+  --key-bg: #262c3a;
+  --key-hover: #323a4c;
+  --fn-bg: #333b4f;
+  --text: #f1f4fa;
+  --fn-text: #c3cbdb;
+  --history: #8b95aa;
+  --swatch-border: #1a1e29;
+  --swatch-ring: #f1f4fa;
+}
+[data-mode="dark"] .op { color: color-mix(in srgb, var(--accent) 55%, #fff); }
+
 body {
   margin: 0;
   min-height: 100vh;
@@ -103,7 +122,7 @@ body {
   overflow: hidden;
 }
 
-.history { color: #8a94a6; font-size: 14px; min-height: 20px; }
+.history { color: var(--history, #8a94a6); font-size: 14px; min-height: 20px; }
 .screen { color: var(--text); font-size: 40px; font-weight: 600; word-break: break-all; }
 
 .keys {
@@ -136,7 +155,12 @@ button:active { transform: scale(0.95); }
 .themes { display: flex; justify-content: center; gap: 12px; margin-bottom: 14px; }
 .swatch {
   width: 28px; height: 28px; padding: 0; border-radius: 50%;
-  border: 3px solid #fff; box-shadow: 0 0 0 2px transparent;
+  border: 3px solid var(--swatch-border, #fff); box-shadow: 0 0 0 2px transparent;
 }
 .swatch:hover { opacity: 0.85; background-blend-mode: normal; }
-.swatch.selected { box-shadow: 0 0 0 2px #1f2937; }
+.swatch.selected { box-shadow: 0 0 0 2px var(--swatch-ring, #1f2937); }
+
+.mode-toggle {
+  width: 28px; height: 28px; padding: 0; margin-left: 6px;
+  border-radius: 50%; font-size: 15px; line-height: 1;
+}
