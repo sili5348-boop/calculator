@@ -1,4 +1,6 @@
 (function () {
+  // Google Apps Script 웹 앱 주소를 여기에 넣으면 계산 기록이 시트에 저장됩니다.
+  var SHEET_URL = "";
   var screen = document.getElementById("screen");
   var history = document.getElementById("history");
 
@@ -86,6 +88,7 @@
     var r = calculate(previous, operator, current);
     if (r === null) return setError();
     history.textContent = previous + " " + operator + " " + current + " =";
+    saveRecord(previous + " " + operator + " " + current, r);
     current = r;
     previous = null;
     operator = null;
@@ -118,6 +121,65 @@
     else if (k === "Backspace") backspace();
     else if (k === "Escape" || k === "c" || k === "C") clearAll();
   });
+
+  // 계산 기록 (이 브라우저에 최근 20개 + 시트로 전송)
+  var logList = document.getElementById("log-list");
+  var records = [];
+  try { records = JSON.parse(localStorage.getItem("calc-history") || "[]"); } catch (e) {}
+  if (!Array.isArray(records)) records = [];
+
+  function renderLog() {
+    logList.innerHTML = "";
+    if (!records.length) {
+      var empty = document.createElement("li");
+      empty.className = "log-empty";
+      empty.textContent = "아직 기록이 없어요";
+      logList.appendChild(empty);
+      return;
+    }
+    records.forEach(function (r) {
+      var li = document.createElement("li");
+      var a = document.createElement("span");
+      a.textContent = r.expr + " =";
+      var b = document.createElement("span");
+      b.className = "res";
+      b.textContent = r.result.replace("-", "−");
+      li.appendChild(a);
+      li.appendChild(b);
+      li.addEventListener("click", function () {   // 누르면 결과를 다시 불러오기
+        clearAll();
+        current = r.result;
+        justEvaluated = true;
+        show();
+      });
+      logList.appendChild(li);
+    });
+  }
+
+  function saveRecord(expr, result) {
+    records.unshift({ expr: expr, result: result });
+    records = records.slice(0, 20);
+    try { localStorage.setItem("calc-history", JSON.stringify(records)); } catch (e) {}
+    renderLog();
+    if (SHEET_URL) {
+      try {
+        fetch(SHEET_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ expr: expr, result: result })
+        }).catch(function () {});
+      } catch (e) {}
+    }
+  }
+
+  document.getElementById("log-clear").addEventListener("click", function () {
+    records = [];
+    try { localStorage.setItem("calc-history", "[]"); } catch (e) {}
+    renderLog();
+  });
+  if (SHEET_URL) document.getElementById("log-note").hidden = false;
+  renderLog();
 
   // 색상 선택 (선택한 색은 브라우저에 저장)
   var swatches = document.querySelectorAll(".swatch");

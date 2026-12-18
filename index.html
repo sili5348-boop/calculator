@@ -44,6 +44,14 @@
       <button data-action="digit" data-value="0" class="wide">0</button>
       <button data-action="decimal">.</button>
     </div>
+    <section class="log" aria-label="계산 기록">
+      <div class="log-head">
+        <span>기록</span>
+        <button id="log-clear" class="log-clear" type="button">전체 지우기</button>
+      </div>
+      <ul id="log-list" class="log-list"></ul>
+      <p id="log-note" class="log-note" hidden>계산 기록이 저장됩니다.</p>
+    </section>
   </main>
   <script src="script.js"></script>
 </body>
