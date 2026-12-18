@@ -119,5 +119,23 @@
     else if (k === "Escape" || k === "c" || k === "C") clearAll();
   });
 
+  // 색상 선택 (선택한 색은 브라우저에 저장)
+  var swatches = document.querySelectorAll(".swatch");
+  function applyTheme(name) {
+    document.documentElement.dataset.theme = name;
+    swatches.forEach(function (b) {
+      b.classList.toggle("selected", b.dataset.theme === name);
+    });
+  }
+  var saved = "blue";
+  try { saved = localStorage.getItem("calc-theme") || "blue"; } catch (e) {}
+  applyTheme(saved);
+  document.querySelector(".themes").addEventListener("click", function (e) {
+    var b = e.target.closest(".swatch");
+    if (!b) return;
+    applyTheme(b.dataset.theme);
+    try { localStorage.setItem("calc-theme", b.dataset.theme); } catch (e) {}
+  });
+
   show();
 })();
