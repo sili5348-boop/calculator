@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>계산기</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="calculator">
+    <div class="display">
+      <div id="history" class="history"></div>
+      <div id="screen" class="screen">0</div>
+    </div>
+    <div class="keys">
+      <button data-action="clear" class="fn">C</button>
+      <button data-action="backspace" class="fn">⌫</button>
+      <button data-action="operator" data-value="÷" class="op">÷</button>
+      <button data-action="operator" data-value="×" class="op">×</button>
+
+      <button data-action="digit" data-value="7">7</button>
+      <button data-action="digit" data-value="8">8</button>
+      <button data-action="digit" data-value="9">9</button>
+      <button data-action="operator" data-value="−" class="op">−</button>
+
+      <button data-action="digit" data-value="4">4</button>
+      <button data-action="digit" data-value="5">5</button>
+      <button data-action="digit" data-value="6">6</button>
+      <button data-action="operator" data-value="+" class="op">+</button>
+
+      <button data-action="digit" data-value="1">1</button>
+      <button data-action="digit" data-value="2">2</button>
+      <button data-action="digit" data-value="3">3</button>
+      <button data-action="equals" class="eq tall">=</button>
+
+      <button data-action="digit" data-value="0" class="wide">0</button>
+      <button data-action="decimal">.</button>
+    </div>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
