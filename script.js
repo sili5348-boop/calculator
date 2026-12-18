@@ -1,6 +1,6 @@
 (function () {
   // Google Apps Script 웹 앱 주소를 여기에 넣으면 계산 기록이 시트에 저장됩니다.
-  var SHEET_URL = "";
+  var SHEET_URL = "https://script.google.com/macros/s/AKfycbzgrS72OOsm42b_i3uSEigWEvMLKiszwEnANIEZp1De8Waus819BRPWXM0_Msxs7Uc4_A/exec";
   var screen = document.getElementById("screen");
   var history = document.getElementById("history");
 
